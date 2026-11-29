@@ -916,121 +916,121 @@ public static partial class TelegramBotClientExtensions
     /// <param name="botClient">An instance of <see cref="ITelegramBotClient"/></param>
     /// <param name="chatId">Unique identifier for the target chat or username of the target supergroup in the format <c>@username</c></param>
     /// <param name="html">HTML code of the widget, 1-32768 bytes. The code must not exceed 4096 bytes when compressed by zlib with the maximum compression level.</param>
-    /// <param name="messageThreadId">Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only</param>
-    /// <param name="width">Width of the widget in logical pixels; omit if the widget must occupy the whole width of the message bubble. The width is clamped by the app to the range from 200 to the maximum width of the message bubble.</param>
-    /// <param name="height">Height of the widget in logical pixels; omit if the height of the widget isn't fixed. The height is clamped by the app to the range 50-600.</param>
     /// <param name="publicData">Public data of the widget, 0-1024 bytes, which will be available wherever the widget is shown. If the widget is shared, then all messages with it will have the same public data.</param>
     /// <param name="chatData">Data of the widget, which is specific to the message, 0-1024 bytes</param>
     /// <param name="caption">Widget caption, 0-1024 characters after entities parsing</param>
     /// <param name="parseMode">Mode for parsing entities in the widget caption. See <a href="https://core.telegram.org/bots/api#formatting-options">formatting options</a> for more details.</param>
-    /// <param name="captionEntities">A list of special entities that appear in the caption, which can be specified instead of <paramref name="parseMode"/></param>
-    /// <param name="showCaptionAboveMedia">Pass <see langword="true"/> if the caption must be shown above the widget</param>
-    /// <param name="allowQueries">Pass <see langword="true"/> to allow the widget to send queries to the bot</param>
-    /// <param name="isShared">Pass <see langword="true"/> to create a shared widget, which can be sent again using the method <see cref="TelegramBotClientExtensions.SendSharedWidget">SendSharedWidget</see></param>
-    /// <param name="disableNotification">Sends the message <a href="https://telegram.org/blog/channels-2-0#silent-messages">silently</a>. Users will receive a notification with no sound.</param>
-    /// <param name="protectContent">Protects the contents of the sent message from forwarding and saving</param>
-    /// <param name="allowPaidBroadcast">Pass <see langword="true"/> to allow up to 1000 messages per second, ignoring <a href="https://core.telegram.org/bots/faq#how-can-i-message-all-of-my-bot-39s-subscribers-at-once">broadcasting limits</a> for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.</param>
-    /// <param name="messageEffectId">Unique identifier of the message effect to be added to the message; for private chats only</param>
     /// <param name="replyParameters">Description of the message to reply to</param>
     /// <param name="replyMarkup">Additional interface options. An object for an <a href="https://core.telegram.org/bots/features#inline-keyboards">inline keyboard</a>, <a href="https://core.telegram.org/bots/features#keyboards">custom reply keyboard</a>, instructions to remove a reply keyboard or to force a reply from the user.</param>
+    /// <param name="width">Width of the widget in logical pixels; omit if the widget must occupy the whole width of the message bubble. The width is clamped by the app to the range from 200 to the maximum width of the message bubble.</param>
+    /// <param name="height">Height of the widget in logical pixels; omit if the height of the widget isn't fixed. The height is clamped by the app to the range 50-600.</param>
+    /// <param name="allowQueries">Pass <see langword="true"/> to allow the widget to send queries to the bot</param>
+    /// <param name="isShared">Pass <see langword="true"/> to create a shared widget, which can be sent again using the method <see cref="TelegramBotClientExtensions.SendSharedWidget">SendSharedWidget</see></param>
+    /// <param name="messageThreadId">Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only</param>
+    /// <param name="captionEntities">A list of special entities that appear in the caption, which can be specified instead of <paramref name="parseMode"/></param>
+    /// <param name="showCaptionAboveMedia">Pass <see langword="true"/> if the caption must be shown above the widget</param>
+    /// <param name="disableNotification">Sends the message <a href="https://telegram.org/blog/channels-2-0#silent-messages">silently</a>. Users will receive a notification with no sound.</param>
+    /// <param name="protectContent">Protects the contents of the sent message from forwarding and saving</param>
+    /// <param name="messageEffectId">Unique identifier of the message effect to be added to the message; for private chats only</param>
+    /// <param name="allowPaidBroadcast">Pass <see langword="true"/> to allow up to 1000 messages per second, ignoring <a href="https://core.telegram.org/bots/faq#how-can-i-message-all-of-my-bot-39s-subscribers-at-once">broadcasting limits</a> for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.</param>
     /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation</param>
     /// <returns>The sent <see cref="Message"/> is returned.</returns>
     public static async Task<Message> SendWidget(
         this ITelegramBotClient botClient,
         ChatId chatId,
         string html,
-        int? messageThreadId = default,
-        int? width = default,
-        int? height = default,
         string? publicData = default,
         string? chatData = default,
         string? caption = default,
         ParseMode parseMode = default,
-        IEnumerable<MessageEntity>? captionEntities = default,
-        bool showCaptionAboveMedia = default,
-        bool allowQueries = default,
-        bool isShared = default,
-        bool disableNotification = default,
-        bool protectContent = default,
-        bool allowPaidBroadcast = default,
-        string? messageEffectId = default,
         ReplyParameters? replyParameters = default,
         ReplyMarkup? replyMarkup = default,
+        int? width = default,
+        int? height = default,
+        bool allowQueries = default,
+        bool isShared = default,
+        int? messageThreadId = default,
+        IEnumerable<MessageEntity>? captionEntities = default,
+        bool showCaptionAboveMedia = default,
+        bool disableNotification = default,
+        bool protectContent = default,
+        string? messageEffectId = default,
+        bool allowPaidBroadcast = default,
         CancellationToken cancellationToken = default
     ) => await botClient.ThrowIfNull().SendRequest(new SendWidgetRequest
     {
         ChatId = chatId,
         Html = html,
-        MessageThreadId = messageThreadId,
-        Width = width,
-        Height = height,
         PublicData = publicData,
         ChatData = chatData,
         Caption = caption,
         ParseMode = parseMode,
-        CaptionEntities = captionEntities,
-        ShowCaptionAboveMedia = showCaptionAboveMedia,
-        AllowQueries = allowQueries,
-        IsShared = isShared,
-        DisableNotification = disableNotification,
-        ProtectContent = protectContent,
-        AllowPaidBroadcast = allowPaidBroadcast,
-        MessageEffectId = messageEffectId,
         ReplyParameters = replyParameters,
         ReplyMarkup = replyMarkup,
+        Width = width,
+        Height = height,
+        AllowQueries = allowQueries,
+        IsShared = isShared,
+        MessageThreadId = messageThreadId,
+        CaptionEntities = captionEntities,
+        ShowCaptionAboveMedia = showCaptionAboveMedia,
+        DisableNotification = disableNotification,
+        ProtectContent = protectContent,
+        MessageEffectId = messageEffectId,
+        AllowPaidBroadcast = allowPaidBroadcast,
     }, cancellationToken).ConfigureAwait(false);
 
     /// <summary>Use this method to send again a shared widget created by the bot. Currently, in the production environment, widgets can be sent only to private chats, and sent widgets automatically have protected content and therefore can't be forwarded.</summary>
     /// <param name="botClient">An instance of <see cref="ITelegramBotClient"/></param>
     /// <param name="chatId">Unique identifier for the target chat or username of the target supergroup in the format <c>@username</c></param>
     /// <param name="widgetId">Unique identifier of the shared widget</param>
-    /// <param name="messageThreadId">Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only</param>
     /// <param name="chatData">Data of the widget, which is specific to the message, 0-1024 bytes</param>
     /// <param name="caption">Widget caption, 0-1024 characters after entities parsing</param>
     /// <param name="parseMode">Mode for parsing entities in the widget caption. See <a href="https://core.telegram.org/bots/api#formatting-options">formatting options</a> for more details.</param>
+    /// <param name="replyParameters">Description of the message to reply to</param>
+    /// <param name="replyMarkup">Additional interface options. An object for an <a href="https://core.telegram.org/bots/features#inline-keyboards">inline keyboard</a>, <a href="https://core.telegram.org/bots/features#keyboards">custom reply keyboard</a>, instructions to remove a reply keyboard or to force a reply from the user.</param>
+    /// <param name="messageThreadId">Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only</param>
     /// <param name="captionEntities">A list of special entities that appear in the caption, which can be specified instead of <paramref name="parseMode"/></param>
     /// <param name="showCaptionAboveMedia">Pass <see langword="true"/> if the caption must be shown above the widget</param>
     /// <param name="disableNotification">Sends the message <a href="https://telegram.org/blog/channels-2-0#silent-messages">silently</a>. Users will receive a notification with no sound.</param>
     /// <param name="protectContent">Protects the contents of the sent message from forwarding and saving</param>
-    /// <param name="allowPaidBroadcast">Pass <see langword="true"/> to allow up to 1000 messages per second, ignoring <a href="https://core.telegram.org/bots/faq#how-can-i-message-all-of-my-bot-39s-subscribers-at-once">broadcasting limits</a> for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.</param>
     /// <param name="messageEffectId">Unique identifier of the message effect to be added to the message; for private chats only</param>
-    /// <param name="replyParameters">Description of the message to reply to</param>
-    /// <param name="replyMarkup">Additional interface options. An object for an <a href="https://core.telegram.org/bots/features#inline-keyboards">inline keyboard</a>, <a href="https://core.telegram.org/bots/features#keyboards">custom reply keyboard</a>, instructions to remove a reply keyboard or to force a reply from the user.</param>
+    /// <param name="allowPaidBroadcast">Pass <see langword="true"/> to allow up to 1000 messages per second, ignoring <a href="https://core.telegram.org/bots/faq#how-can-i-message-all-of-my-bot-39s-subscribers-at-once">broadcasting limits</a> for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.</param>
     /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation</param>
     /// <returns>The sent <see cref="Message"/> is returned.</returns>
     public static async Task<Message> SendSharedWidget(
         this ITelegramBotClient botClient,
         ChatId chatId,
         string widgetId,
-        int? messageThreadId = default,
         string? chatData = default,
         string? caption = default,
         ParseMode parseMode = default,
+        ReplyParameters? replyParameters = default,
+        ReplyMarkup? replyMarkup = default,
+        int? messageThreadId = default,
         IEnumerable<MessageEntity>? captionEntities = default,
         bool showCaptionAboveMedia = default,
         bool disableNotification = default,
         bool protectContent = default,
-        bool allowPaidBroadcast = default,
         string? messageEffectId = default,
-        ReplyParameters? replyParameters = default,
-        ReplyMarkup? replyMarkup = default,
+        bool allowPaidBroadcast = default,
         CancellationToken cancellationToken = default
     ) => await botClient.ThrowIfNull().SendRequest(new SendSharedWidgetRequest
     {
         ChatId = chatId,
         WidgetId = widgetId,
-        MessageThreadId = messageThreadId,
         ChatData = chatData,
         Caption = caption,
         ParseMode = parseMode,
+        ReplyParameters = replyParameters,
+        ReplyMarkup = replyMarkup,
+        MessageThreadId = messageThreadId,
         CaptionEntities = captionEntities,
         ShowCaptionAboveMedia = showCaptionAboveMedia,
         DisableNotification = disableNotification,
         ProtectContent = protectContent,
-        AllowPaidBroadcast = allowPaidBroadcast,
         MessageEffectId = messageEffectId,
-        ReplyParameters = replyParameters,
-        ReplyMarkup = replyMarkup,
+        AllowPaidBroadcast = allowPaidBroadcast,
     }, cancellationToken).ConfigureAwait(false);
 
     /// <summary>Use this method to send paid media.</summary>
