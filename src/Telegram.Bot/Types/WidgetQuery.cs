@@ -28,9 +28,9 @@ public partial class WidgetQuery
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public string ChatInstance { get; set; } = default!;
 
-    /// <summary><em>Optional</em>. For widgets in inline messages, type of the chat to which the message was sent. Can be either “sender” for a private chat with the inline query sender, “private”, “group”, “supergroup”, or “channel”.</summary>
+    /// <summary><em>Optional</em>. For widgets in inline messages, type of the chat to which the message was sent. Can be either <see cref="ChatType.Sender">Sender</see> for a private chat with the inline query sender, <see cref="ChatType.Private">Private</see>, <see cref="ChatType.Group">Group</see>, <see cref="ChatType.Supergroup">Supergroup</see>, or <see cref="ChatType.Channel">Channel</see>.</summary>
     [JsonPropertyName("chat_type")]
-    public string? ChatType { get; set; }
+    public ChatType? ChatType { get; set; }
 
     /// <summary>Type of the query</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
