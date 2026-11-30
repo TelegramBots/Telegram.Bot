@@ -10,7 +10,7 @@ public partial class WidgetQueryWallet
 
     /// <summary>Balance of the wallet, in the <em>smallest units</em> of the cryptocurrency, as a decimal number</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
-    public string Amount { get; set; } = default!;
+    public long Amount { get; set; }
 
     /// <summary><em>Optional</em>. Hex-encoded public key of the wallet; omitted if unknown</summary>
     [JsonPropertyName("public_key")]

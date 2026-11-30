@@ -16,7 +16,7 @@ public partial class TonWalletTransfer
 
     /// <summary>The amount of transferred cryptocurrency, in the <em>smallest units</em> of the cryptocurrency, as a decimal number; negative for outgoing transfers</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
-    public string Amount { get; set; } = default!;
+    public long Amount { get; set; }
 
     /// <summary><em>Optional</em>. Comment added to the transfer; omitted if the comment is encrypted</summary>
     public string? Comment { get; set; }

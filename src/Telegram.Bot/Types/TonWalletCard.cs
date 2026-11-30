@@ -10,7 +10,7 @@ public partial class TonWalletCard
 
     /// <summary>Balance of the wallet, in the <em>smallest units</em> of the cryptocurrency, as a decimal number</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
-    public string Amount { get; set; } = default!;
+    public long Amount { get; set; }
 
     /// <summary>Stickers placed on the card</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
