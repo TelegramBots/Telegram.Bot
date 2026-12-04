@@ -899,6 +899,7 @@ public static class HtmlText
                     }
                     sb.Append("</tr>\n");
                 }
+                sb.Append("</table>\n");
                 break;
             case RichBlockButtons rb:
                 sb.Append("<tg-button-row");
