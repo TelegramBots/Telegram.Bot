@@ -118,4 +118,22 @@ public abstract class ReplyMarkup
     [return: NotNullIfNotNull(nameof(buttonRows))]
     public static implicit operator ReplyMarkup((string text, string callbackDataOrUrl)[][] buttonRows)
         => new InlineKeyboardMarkup(buttonRows.Select(buttons => buttons.Select(tuple => (InlineKeyboardButton)tuple)));
-} 
+
+    /// <summary>Generate an inline keyboard markup with one button</summary>
+    /// <param name="button">Inline keyboard button (text, type, value)</param>
+    [return: NotNullIfNotNull(nameof(button))]
+    public static implicit operator ReplyMarkup((string text, InlineButtonType type, string value) button)
+        => new InlineKeyboardMarkup(button);
+
+    /// <summary>Generate an inline keyboard markup with one button</summary>
+    /// <param name="button">Inline keyboard button (text, callback/url, style)</param>
+    [return: NotNullIfNotNull(nameof(button))]
+    public static implicit operator ReplyMarkup((string text, string callbackDataOrUrl, KeyboardButtonStyle? style) button)
+        => new InlineKeyboardMarkup(button);
+
+    /// <summary>Generate an inline keyboard markup with one button</summary>
+    /// <param name="button">Inline keyboard button (text, callback/url, style, iconCustomEmojiId)</param>
+    [return: NotNullIfNotNull(nameof(button))]
+    public static implicit operator ReplyMarkup((string text, string callbackDataOrUrl, KeyboardButtonStyle? style, string iconCustomEmojiId) button)
+        => new InlineKeyboardMarkup(button);
+}

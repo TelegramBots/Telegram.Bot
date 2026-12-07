@@ -581,6 +581,12 @@ namespace Telegram.Bot.Types
             public static implicit operator InlineKeyboardButton((string text, string callbackDataOrUrl, KeyboardButtonStyle? style, string iconCustomEmojiId) tuple)
                 => new(tuple.text, tuple.callbackDataOrUrl) { Style = tuple.style, IconCustomEmojiId = tuple.iconCustomEmojiId };
 
+            /// <summary>Performs an implicit conversion from tuple (text, type, value) to <see cref="InlineKeyboardButton"/></summary>
+            /// <param name="tuple">Tuple with label text, type of button, type-specific value</param>
+            /// <returns>The result of the conversion.</returns>
+            public static implicit operator InlineKeyboardButton((string text, InlineButtonType type, string value) tuple)
+                => new(tuple.text, tuple.type, tuple.value);
+
             /// <summary>Creates an inline keyboard button that sends <see cref="CallbackQuery"/> to bot when pressed</summary>
             /// <param name="textAndCallbackData">Text and data of the button to be sent in a <see cref="CallbackQuery">callback query</see> to the bot when button is pressed, 1-64 bytes</param>
             public static InlineKeyboardButton WithCallbackData(string textAndCallbackData)
