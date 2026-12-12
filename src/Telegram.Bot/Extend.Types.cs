@@ -475,6 +475,30 @@ namespace Telegram.Bot.Types
             [return: NotNullIfNotNull(nameof(buttonRows))]
             public static implicit operator InlineKeyboardMarkup?(IEnumerable<InlineKeyboardButton>[]? buttonRows) => buttonRows is null ? default : new(buttonRows);
 
+            /// <summary>Generate an inline keyboard markup with one button</summary>
+            /// <param name="button">Inline keyboard button (text, type, value)</param>
+            [return: NotNullIfNotNull(nameof(button))]
+            public static implicit operator InlineKeyboardMarkup((string text, InlineButtonType type, string value) button)
+                => new(button);
+
+            /// <summary>Generate an inline keyboard markup with one button</summary>
+            /// <param name="button">Inline keyboard button (text, callback/url)</param>
+            [return: NotNullIfNotNull(nameof(button))]
+            public static implicit operator InlineKeyboardMarkup((string text, string callbackDataOrUrl) button)
+                => new(button);
+
+            /// <summary>Generate an inline keyboard markup with one button</summary>
+            /// <param name="button">Inline keyboard button (text, callback/url, style)</param>
+            [return: NotNullIfNotNull(nameof(button))]
+            public static implicit operator InlineKeyboardMarkup((string text, string callbackDataOrUrl, KeyboardButtonStyle? style) button)
+                => new(button);
+
+            /// <summary>Generate an inline keyboard markup with one button</summary>
+            /// <param name="button">Inline keyboard button (text, callback/url, style, iconCustomEmojiId)</param>
+            [return: NotNullIfNotNull(nameof(button))]
+            public static implicit operator InlineKeyboardMarkup((string text, string callbackDataOrUrl, KeyboardButtonStyle? style, string iconCustomEmojiId) button)
+                => new(button);
+
             /// <summary>Add a button to the last row</summary>
             /// <param name="button">The button to add</param>
             public InlineKeyboardMarkup AddButton(InlineKeyboardButton button)
@@ -486,11 +510,26 @@ namespace Telegram.Bot.Types
                 return this;
             }
 
-            /// <summary>Add a callback button to the last row</summary>
+            /// <summary>Add a callback or URL button to the last row</summary>
             /// <param name="text">Label text on the button</param>
-            /// <param name="callbackData">Data to be sent in a <see cref="CallbackQuery">callback query</see> to the bot when the button is pressed, 1-64 bytes</param>
-            public InlineKeyboardMarkup AddButton(string text, string callbackData)
-                => AddButton(InlineKeyboardButton.WithCallbackData(text, callbackData));
+            /// <param name="callbackDataOrUrl">URL (https:// or http:// or tg://) to be opened when the button is pressed<br/> data (1-64 characters) to be sent as <see cref="CallbackQuery">callback query</see> on click<br/>"" or <see langword="null"/> for a disabled button</param>
+            public InlineKeyboardMarkup AddButton(string text, string callbackDataOrUrl)
+                => AddButton(new InlineKeyboardButton(text, callbackDataOrUrl));
+
+            /// <summary>Add a callback or URL button to the last row</summary>
+            /// <param name="text">Label text on the button</param>
+            /// <param name="callbackDataOrUrl">URL (https:// or http:// or tg://) to be opened when the button is pressed<br/> data (1-64 characters) to be sent as <see cref="CallbackQuery">callback query</see> on click<br/>"" or <see langword="null"/> for a disabled button</param>
+            /// <param name="style">Optional: style of the button</param>
+            /// <param name="iconCustomEmojiId">Optional: custom emoji identifier of the button's icon</param>
+            public InlineKeyboardMarkup AddButton(string text, string callbackDataOrUrl, KeyboardButtonStyle? style = null, string? iconCustomEmojiId = null)
+                => AddButton(new InlineKeyboardButton(text, callbackDataOrUrl) { Style = style, IconCustomEmojiId = iconCustomEmojiId });
+
+            /// <summary>Add a button to the last row</summary>
+            /// <param name="text">Button's text</param>
+            /// <param name="type">Type of the button to be created. (there are other types with specific constructors)</param>
+            /// <param name="value">Url, Data or Text to be associated with the button. Meaning depends on the button <paramref name="type"/></param>
+            public InlineKeyboardMarkup AddButton(string text, InlineButtonType type, string value = "")
+                => AddButton(new InlineKeyboardButton(text, type, value));
 
             /// <summary>Add buttons to the last row</summary>
             /// <param name="buttons">The buttons to add</param>
@@ -518,7 +557,7 @@ namespace Telegram.Bot.Types
         {
             /// <summary>Creates an inline keyboard button for external URL or for data to be sent in a <see cref="CallbackQuery">callback query</see> to the bot when the button is pressed, 1-64 bytes</summary>
             /// <param name="text">Label text on the button</param>
-            /// <param name="callbackDataOrUrl">URL (starting with https:// or http:// or tg://) to be opened, or data (1-64 characters) to be sent in a <see cref="CallbackQuery">callback query</see> to the bot, when the button is pressed</param>
+            /// <param name="callbackDataOrUrl">URL (https:// or http:// or tg://) to be opened when the button is pressed<br/> data (1-64 characters) to be sent as <see cref="CallbackQuery">callback query</see> on click<br/>"" or <see langword="null"/> for a disabled button</param>
             [SetsRequiredMembers]
             public InlineKeyboardButton(string text, string callbackDataOrUrl)
             {
@@ -559,31 +598,26 @@ namespace Telegram.Bot.Types
 
             /// <summary>Performs an implicit conversion from <paramref name="textAndCallbackDataOrUrl"/> to <see cref="InlineKeyboardButton"/></summary>
             /// <param name="textAndCallbackDataOrUrl">Text serving as the label of the button, as well as the URL to be opened or the callback data to be sent</param>
-            /// <returns>The result of the conversion.</returns>
             public static implicit operator InlineKeyboardButton(string textAndCallbackDataOrUrl)
                 => new(textAndCallbackDataOrUrl, textAndCallbackDataOrUrl);
 
             /// <summary>Performs an implicit conversion from tuple (text, dataOrUrl) to <see cref="InlineKeyboardButton"/></summary>
             /// <param name="tuple">Tuple with label text, and the URL to be opened or the callback data</param>
-            /// <returns>The result of the conversion.</returns>
             public static implicit operator InlineKeyboardButton((string text, string callbackDataOrUrl) tuple)
                 => new(tuple.text, tuple.callbackDataOrUrl);
 
             /// <summary>Performs an implicit conversion from tuple (text, dataOrUrl, style) to <see cref="InlineKeyboardButton"/></summary>
             /// <param name="tuple">Tuple with label text, URL to be opened or callback data, button style</param>
-            /// <returns>The result of the conversion.</returns>
             public static implicit operator InlineKeyboardButton((string text, string callbackDataOrUrl, KeyboardButtonStyle? style) tuple)
                 => new(tuple.text, tuple.callbackDataOrUrl) { Style = tuple.style };
 
             /// <summary>Performs an implicit conversion from tuple (text, dataOrUrl, style, emoji) to <see cref="InlineKeyboardButton"/></summary>
             /// <param name="tuple">Tuple with label text, URL to be opened or callback data, button style, icon custom emoji ID</param>
-            /// <returns>The result of the conversion.</returns>
             public static implicit operator InlineKeyboardButton((string text, string callbackDataOrUrl, KeyboardButtonStyle? style, string iconCustomEmojiId) tuple)
                 => new(tuple.text, tuple.callbackDataOrUrl) { Style = tuple.style, IconCustomEmojiId = tuple.iconCustomEmojiId };
 
             /// <summary>Performs an implicit conversion from tuple (text, type, value) to <see cref="InlineKeyboardButton"/></summary>
             /// <param name="tuple">Tuple with label text, type of button, type-specific value</param>
-            /// <returns>The result of the conversion.</returns>
             public static implicit operator InlineKeyboardButton((string text, InlineButtonType type, string value) tuple)
                 => new(tuple.text, tuple.type, tuple.value);
 
@@ -614,13 +648,11 @@ namespace Telegram.Bot.Types
 
             /// <summary>Performs an implicit conversion from tuple (text, style) to <see cref="KeyboardButton"/></summary>
             /// <param name="tuple">Tuple with label text, button style</param>
-            /// <returns>The result of the conversion.</returns>
             public static implicit operator KeyboardButton((string text, KeyboardButtonStyle? style) tuple)
                 => new(tuple.text) { Style = tuple.style };
 
             /// <summary>Performs an implicit conversion from tuple (text, style, emoji) to <see cref="KeyboardButton"/></summary>
             /// <param name="tuple">Tuple with label text, button style, icon custom emoji ID</param>
-            /// <returns>The result of the conversion.</returns>
             public static implicit operator KeyboardButton((string text, KeyboardButtonStyle? style, string iconCustomEmojiId) tuple)
                 => new(tuple.text) { Style = tuple.style, IconCustomEmojiId = tuple.iconCustomEmojiId };
 
