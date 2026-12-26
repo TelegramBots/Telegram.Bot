@@ -77,10 +77,10 @@ public static class Markdown
             switch (lastCh = sb[i])
             {
                 case '_': case '*': case '~': case '#': case '+': case '-': case '=': case '.': case '!':
-                case '[': case ']': case '(': case ')': case '{': case '}': case '>': case '|': case '\\':
+                case '[': case ']': case '(': case ')': case '{': case '}': case '>': case '|':
                     if (closings.Count != 0 && closings[0].md[0] == '`') break;
                     goto case '`';
-                case '`':
+                case '`': case '\\':
                     sb.Insert(i++, '\\');
                     break;
             }

@@ -1,10 +1,23 @@
 using Telegram.Bot.Extensions;
+using Telegram.Bot.Types;
+using Telegram.Bot.Types.Enums;
 using Xunit;
 
 namespace Telegram.Bot.Tests.Unit;
 
 public class FormatExtensionsTests
 {
+    [Theory]
+    [InlineData(MessageEntityType.Code, @"C:\temp\new", @"`C:\\temp\\new`")]
+    [InlineData(MessageEntityType.Code, @"C:\", @"`C:\\`")]
+    [InlineData(MessageEntityType.Code, @"a_b`c\d", @"`a_b\`c\\d`")]
+    [InlineData(MessageEntityType.Pre, @"\d+\.", "```\n\\\\d+\\\\.```")]
+    public void Markdown_ToMarkdown_Escapes_Backslash_In_Code(MessageEntityType type, string text, string expected)
+    {
+        MessageEntity[] entities = [new() { Type = type, Offset = 0, Length = text.Length }];
+        Assert.Equal(expected, Markdown.ToMarkdown(text, entities));
+    }
+
     [Fact]
     public void HtmlText_Truncate_Simple()
     {
